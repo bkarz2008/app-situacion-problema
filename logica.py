@@ -1,4 +1,4 @@
-# # logica.py: los cálculos y los textos de tu app.
+# logica.py: los cálculos y los textos de tu app.
 # La app muestra lo que guardes en las variables de este archivo.
 # No necesitas cambiar app.py.
 # Solo ciclos, condicionales, listas y funciones.
@@ -24,7 +24,7 @@ descripcion_app = "Compara ingresos en manufactura, otros sectores y ciudades pa
 
 persona = "Mujer joven (25 años) en Ciudad Juárez"
 quien_es = (
-    "Tiene 25 años, vive en Ciudad Juárez, cuenta con nivel escolar universitario, "
+    "Tiene 25 años, vive en Ciudad Juárez, cuenta con nivel escolar Licenciatura, "
     "tiene empleo formal con IMSS en el sector manufactura y gana $17,200 al mes."
 )
 decision = (
@@ -93,7 +93,8 @@ def filtrar_registros(lista_filas, ciudad_objetivo="", sector_objetivo="", escol
         if escolaridad_objetivo != "" and escolaridad_objetivo not in escolaridad:
             continue
 
-        if formal_objetivo != "" and formal_objetivo not in formal:
+        # Comparación exacta para que "formal" no atrape "informal"
+        if formal_objetivo != "" and formal != formal_objetivo:
             continue
 
         resultado.append(fila)
@@ -122,9 +123,9 @@ sueldo_actual = 17200.0
 def calcular_respuesta_1():
     filtrados = filtrar_registros(
         filas,
-        ciudad_objetivo="juarez",
+        ciudad_objetivo="juárez",
         sector_objetivo="manufactura",
-        escolaridad_objetivo="universitar",
+        escolaridad_objetivo="licenciatura",
         formal_objetivo="formal"
     )
     ingresos = lista_ingresos(filtrados)
@@ -157,9 +158,9 @@ opciones_grafica_1 = ["Tu sueldo actual", "Promedio del grupo"]
 def calcular_valores_grafica_1(opciones):
     filtrados = filtrar_registros(
         filas,
-        ciudad_objetivo="juarez",
+        ciudad_objetivo="juárez",
         sector_objetivo="manufactura",
-        escolaridad_objetivo="universitar",
+        escolaridad_objetivo="licenciatura",
         formal_objetivo="formal"
     )
     promedio = round(calcular_promedio(lista_ingresos(filtrados)), 2)
@@ -178,7 +179,7 @@ def calcular_valores_grafica_1(opciones):
 valores_grafica_1 = calcular_valores_grafica_1(opciones_grafica_1)
 
 pasos_1 = [
-    "Se recorrieron las filas de la base de datos y se filtraron las de Juárez, sector manufactura, nivel universitario y empleo formal.",
+    "Se recorrieron las filas de la base de datos y se filtraron las de Juárez, sector manufactura, nivel Licenciatura y empleo formal.",
     "Se extrajeron los ingresos mensuales válidos en una lista y se sumaron con un ciclo.",
     "Se dividió la suma entre el total de registros del grupo para obtener el promedio y se comparó con $17,200."
 ]
@@ -188,14 +189,14 @@ pasos_1 = [
 # PREGUNTA 2
 # ==============================================================
 
-pregunta_2 = "¿En qué sector en Juárez conviene más trabajar con empleo formal y nivel universitario según el ingreso mensual?"
+pregunta_2 = "¿En qué sector en Juárez conviene más trabajar con empleo formal y nivel Licenciatura según el ingreso mensual?"
 
 
 def obtener_sectores_juarez_formal_uni():
     base = filtrar_registros(
         filas,
-        ciudad_objetivo="juarez",
-        escolaridad_objetivo="universitar",
+        ciudad_objetivo="juárez",
+        escolaridad_objetivo="licenciatura",
         formal_objetivo="formal"
     )
     sectores = []
@@ -215,9 +216,9 @@ def calcular_respuesta_2():
     for sec in sectores:
         grupo = filtrar_registros(
             filas,
-            ciudad_objetivo="juarez",
+            ciudad_objetivo="juárez",
             sector_objetivo=sec,
-            escolaridad_objetivo="universitar",
+            escolaridad_objetivo="licenciatura",
             formal_objetivo="formal"
         )
         prom = calcular_promedio(lista_ingresos(grupo))
@@ -230,14 +231,14 @@ def calcular_respuesta_2():
         return "No hay suficientes datos por sector en Juárez para comparar."
 
     return (
-        f"El sector con mayor ingreso promedio en Juárez (empleo formal y nivel universitario) "
+        f"El sector con mayor ingreso promedio en Juárez (empleo formal y nivel Licenciatura) "
         f"es '{mejor_sector}' con ${mejor_promedio:,.2f} al mes ({mejor_cantidad} registros)."
     )
 
 
 respuesta_2 = calcular_respuesta_2()
 
-titulo_grafica_2 = "Ingreso mensual promedio por sector en Juárez (formal + universitario)"
+titulo_grafica_2 = "Ingreso mensual promedio por sector en Juárez (formal + Licenciatura)"
 opciones_grafica_2 = obtener_sectores_juarez_formal_uni()
 
 
@@ -246,9 +247,9 @@ def calcular_valores_grafica_2(opciones):
     for sec in opciones:
         grupo = filtrar_registros(
             filas,
-            ciudad_objetivo="juarez",
+            ciudad_objetivo="juárez",
             sector_objetivo=sec,
-            escolaridad_objetivo="universitar",
+            escolaridad_objetivo="licenciatura",
             formal_objetivo="formal"
         )
         prom = round(calcular_promedio(lista_ingresos(grupo)), 2)
@@ -259,7 +260,7 @@ def calcular_valores_grafica_2(opciones):
 valores_grafica_2 = calcular_valores_grafica_2(opciones_grafica_2)
 
 pasos_2 = [
-    "Se filtraron los registros de Juárez con empleo formal y nivel universitario.",
+    "Se filtraron los registros de Juárez con empleo formal y nivel Licenciatura.",
     "Se juntaron los distintos sectores en una lista sin repetir y se calculó el ingreso promedio de cada uno.",
     "Se compararon los promedios con condicionales para identificar el sector con mayor ingreso promedio."
 ]
@@ -269,11 +270,11 @@ pasos_2 = [
 # PREGUNTA 3
 # ==============================================================
 
-pregunta_3 = "¿Cambiar de ciudad (Juárez, Chihuahua o Monterrey) en manufactura formal con nivel universitario mejora el ingreso mensual?"
+pregunta_3 = "¿Cambiar de ciudad (Juárez, Chihuahua o Monterrey) en manufactura formal con nivel Licenciatura mejora el ingreso mensual?"
 
 
 def calcular_respuesta_3():
-    ciudades = ["juarez", "chihuahua", "monterrey"]
+    ciudades = ["juárez", "chihuahua", "monterrey"]
     promedios = {}
 
     for c in ciudades:
@@ -281,12 +282,12 @@ def calcular_respuesta_3():
             filas,
             ciudad_objetivo=c,
             sector_objetivo="manufactura",
-            escolaridad_objetivo="universitar",
+            escolaridad_objetivo="licenciatura",
             formal_objetivo="formal"
         )
         promedios[c] = calcular_promedio(lista_ingresos(grupo))
 
-    prom_juarez = promedios["juarez"]
+    prom_juarez = promedios["juárez"]
     texto_resumen = []
 
     for c in ciudades:
@@ -299,7 +300,7 @@ def calcular_respuesta_3():
 
 respuesta_3 = calcular_respuesta_3()
 
-titulo_grafica_3 = "Ingreso promedio en manufactura formal y universitario por ciudad"
+titulo_grafica_3 = "Ingreso promedio en manufactura formal y Licenciatura por ciudad"
 opciones_grafica_3 = ["Juárez", "Chihuahua", "Monterrey"]
 
 
@@ -308,7 +309,7 @@ def calcular_valores_grafica_3(opciones):
     for op in opciones:
         clave_ciudad = limpiar_texto(op)
         if "ju" in clave_ciudad:
-            c_filtro = "juarez"
+            c_filtro = "juárez"
         elif "chih" in clave_ciudad:
             c_filtro = "chihuahua"
         elif "mont" in clave_ciudad:
@@ -320,7 +321,7 @@ def calcular_valores_grafica_3(opciones):
             filas,
             ciudad_objetivo=c_filtro,
             sector_objetivo="manufactura",
-            escolaridad_objetivo="universitar",
+            escolaridad_objetivo="licenciatura",
             formal_objetivo="formal"
         )
         prom = round(calcular_promedio(lista_ingresos(grupo)), 2)
@@ -331,7 +332,7 @@ def calcular_valores_grafica_3(opciones):
 valores_grafica_3 = calcular_valores_grafica_3(opciones_grafica_3)
 
 pasos_3 = [
-    "Se filtraron los registros de manufactura formal con nivel universitario para Juárez, Chihuahua y Monterrey.",
+    "Se filtraron los registros de manufactura formal con nivel Licenciatura para Juárez, Chihuahua y Monterrey.",
     "Se calculó el ingreso mensual promedio de cada ciudad usando ciclos y listas.",
     "Se comparó el promedio de cada ciudad contra el promedio de Juárez para ver si mejora."
 ]
